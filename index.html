@@ -352,7 +352,7 @@ body.bg-views{background-color:#10182c;background-image:url("data:image/svg+xml,
                 <p style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
                     <a class="btn" href="https://www.academia.edu/143704730/%D7%9C%D7%90%D7%AA%D7%97%D7%93%D7%A9%D7%90_%D7%A2%D7%9C_%D7%99%D7%93%D7%90_%D7%93%D7%9E%D7%A9%D7%94_letchadasa_al_yeda_dimsha_" target="_blank" rel="noopener">לתקציר המחקר באקדמיה</a>
                     <a class="btn" href="#" onclick="switchTab('buy');return false">רכישת הספרים</a>
-                    <a class="btn" href="#infographics">טבלאות מהמחקר</a>
+                    <a class="btn" href="#" onclick="switchTab('infographics');return false">טבלאות מהמחקר</a>
                     <a class="btn" href="#" onclick="switchTab('videos');return false">סרטונים</a>
                 </p>
             </div>
@@ -379,6 +379,7 @@ body.bg-views{background-color:#10182c;background-image:url("data:image/svg+xml,
         <button onclick="switchTab('dm8')">פרק ח'</button>
         <button onclick="switchTab('dmx')">הרחבות</button>
         <span class="nav-book nav-sep" aria-hidden="true"></span>
+        <button onclick="switchTab('infographics')">טבלאות מהמחקר</button>
         <button onclick="switchTab('views')">מפת הדעות</button>
         <button onclick="switchTab('videos')">סרטונים</button>
         <button onclick="switchTab('buy')">רכישת הספרים</button>
@@ -387,7 +388,7 @@ body.bg-views{background-color:#10182c;background-image:url("data:image/svg+xml,
 
     <main class="container">
         <!-- טבלאות ואיורים -->
-        <section class="infg" id="infographics"><h2>טבלאות ואיורים מתוך המחקר</h2><p class="sub">לחצו על תמונה להגדלה</p><div class="infg-grid"><a class="infg-card" href="img/inf-moses-he.jpg" target="_blank" rel="noopener"><img src="img/inf-moses-he-t.jpg" alt="משה שלמעלה ומשה שלמטה" loading="lazy"><b>משה שלמעלה ומשה שלמטה</b><span>משה רבינו מול רבי משה די ליאון – 13 הקבלות · מתוך "הדמות שמסתתרת", פרק ו'</span></a><a class="infg-card" href="img/inf-seal-he.jpg" target="_blank" rel="noopener"><img src="img/inf-seal-he-t.jpg" alt="חותם הזמן" loading="lazy"><b>חותם הזמן</b><span>הראיות הלשוניות והמושגיות לאיחורו של ספר הזוהר · מתוך "לאתחדשא", פרק א'</span></a><a class="infg-card" href="img/inf-prayer-he.jpg" target="_blank" rel="noopener"><img src="img/inf-prayer-he-t.jpg" alt="נוסח התפילה בזוהר" loading="lazy"><b>נוסח התפילה בזוהר</b><span>מקורותיו הספרדיים המאוחרים · מתוך "לאתחדשא", פרק א'</span></a><a class="infg-card" href="img/inf-contra-he.jpg" target="_blank" rel="noopener"><img src="img/inf-contra-he-t.jpg" alt="סתירות ותמיהות בספר הזוהר" loading="lazy"><b>סתירות ותמיהות בספר הזוהר</b><span>בחינה ביקורתית מול מסורת חז"ל · מתוך "לאתחדשא", פרק ב'</span></a></div></section>
+        <div id="infographics" class="section-panel"><section class="infg"><h2>טבלאות ואיורים מתוך המחקר</h2><p class="sub">לחצו על תמונה להגדלה</p><div class="infg-grid"><a class="infg-card" href="img/inf-moses-he.jpg" target="_blank" rel="noopener"><img src="img/inf-moses-he-t.jpg" alt="משה שלמעלה ומשה שלמטה" loading="lazy"><b>משה שלמעלה ומשה שלמטה</b><span>משה רבינו מול רבי משה די ליאון – 13 הקבלות · מתוך "הדמות שמסתתרת", פרק ו'</span></a><a class="infg-card" href="img/inf-seal-he.jpg" target="_blank" rel="noopener"><img src="img/inf-seal-he-t.jpg" alt="חותם הזמן" loading="lazy"><b>חותם הזמן</b><span>הראיות הלשוניות והמושגיות לאיחורו של ספר הזוהר · מתוך "לאתחדשא", פרק א'</span></a><a class="infg-card" href="img/inf-prayer-he.jpg" target="_blank" rel="noopener"><img src="img/inf-prayer-he-t.jpg" alt="נוסח התפילה בזוהר" loading="lazy"><b>נוסח התפילה בזוהר</b><span>מקורותיו הספרדיים המאוחרים · מתוך "לאתחדשא", פרק א'</span></a><a class="infg-card" href="img/inf-contra-he.jpg" target="_blank" rel="noopener"><img src="img/inf-contra-he-t.jpg" alt="סתירות ותמיהות בספר הזוהר" loading="lazy"><b>סתירות ותמיהות בספר הזוהר</b><span>בחינה ביקורתית מול מסורת חז"ל · מתוך "לאתחדשא", פרק ב'</span></a></div></section></div>
 
 
         <!-- מבוא  (כולל מערכת תגובות) -->

@@ -346,7 +346,7 @@ a.tl0{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 #ch6 .art sup{font:700 .68em var(--sans);line-height:0}#ch6 .art sup a{text-decoration:none;padding:0 .15em}#ch6 .fns li{margin:.5rem 0;line-height:1.6}#ch6 .fns summary{cursor:pointer;font-weight:700;color:var(--gi);min-height:44px}
 #ch6 .fig{margin:1.5rem auto}#ch6 .fig a{display:block}#ch6 .fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}#ch6 .fig figcaption{margin-top:.45rem;text-align:center;color:var(--mut)}
 .full{margin-top:3rem;border-top:3px solid var(--gold);padding-top:.4rem}.full .fl{margin:.4rem 0 1.4rem}
-.pdfl{margin:1rem 0 .4rem!important}
+.pdfl{margin:1rem 0 .4rem!important;display:flex;flex-wrap:wrap;gap:.6rem}
 /*tart*/
 .tart h2{font-size:1.45em;color:var(--h);margin:1.9em 0 .5em}.tart h2::before{content:"";display:block;width:46px;height:3px;background:var(--gold);margin-bottom:.55rem}
 .tart h3{font-size:1.14em;color:var(--roof);margin:1.4em 0 .3em}.tart h3::before{display:none}

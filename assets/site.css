@@ -325,3 +325,6 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .gts a>b{font:800 1.7rem/1.1 var(--serif);color:var(--gi);min-width:2.5rem}.gts strong{display:block;font:700 1.2rem/1.3 var(--serif);color:var(--h)}.gts a:hover strong{color:var(--gi);text-decoration:underline}
 a.tl0{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 #sres a.tr0{display:block;text-decoration:none;color:var(--ink);border-radius:9px;padding:.55rem .6rem;line-height:1.5}#sres a.tr0:hover,#sres a.tr0:focus{background:var(--sand2)}#sres a.tr0 b{color:var(--h)}
+/* page-view counter; statistics: https://hits.sh/r5787ia.github.io/letchadasa/ */
+.copy::after{content:"צפיות באתר: " url("https://hits.sh/r5787ia.github.io/letchadasa.svg?label=%E2%80%8E&color=b8892f&labelColor=072a30&style=flat-square");display:block;margin-top:8px}
+:lang(en) .copy::after{content:"Page views: " url("https://hits.sh/r5787ia.github.io/letchadasa.svg?label=%E2%80%8E&color=b8892f&labelColor=072a30&style=flat-square")}

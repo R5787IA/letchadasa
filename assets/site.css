@@ -319,3 +319,9 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 /* in a right-to-left page "end" is the left edge, so chart labels need the opposite anchor */
 [dir=rtl] .chart-box svg text[text-anchor=end]{text-anchor:start}
 [dir=rtl] .chart-box svg>text:not([text-anchor]){text-anchor:end}
+
+.gts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px;margin-top:1rem}
+.gts a{display:flex;gap:.9rem;padding:.85rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--mut);line-height:1.45}
+.gts a>b{font:800 1.7rem/1.1 var(--serif);color:var(--gi);min-width:2.5rem}.gts strong{display:block;font:700 1.2rem/1.3 var(--serif);color:var(--h)}.gts a:hover strong{color:var(--gi);text-decoration:underline}
+a.tl0{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+#sres a.tr0{display:block;text-decoration:none;color:var(--ink);border-radius:9px;padding:.55rem .6rem;line-height:1.5}#sres a.tr0:hover,#sres a.tr0:focus{background:var(--sand2)}#sres a.tr0 b{color:var(--h)}

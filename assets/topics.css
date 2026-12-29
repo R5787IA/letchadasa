@@ -36,3 +36,5 @@
 .ctx{margin:0 0 .7rem;font-weight:600;line-height:1.7}
 .more{margin-top:2.4rem;border-top:2px solid var(--gold);padding-top:.4rem}.mr{margin:0 0 1.6rem}.mrs{font-size:.95rem;color:var(--mut);margin:.2rem 0 0}
 .cc .z:only-child{grid-column:1/-1}
+
+.hx{display:block;text-align:right;direction:rtl}li>.hx,h2>.hx,h3>.hx{display:inline-block}

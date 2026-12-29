@@ -34,3 +34,4 @@
 .fig{margin:1.5rem auto}.fig a{display:block}.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.fig figcaption{margin-top:.45rem;text-align:center;color:var(--mut);font:500 1rem/1.5 var(--sans)}
 .open{background:var(--sand);border-inline-start:5px solid var(--gold);border-radius:12px;padding:.8rem 1.3rem;margin:0 0 1.3rem;max-width:56em}.open b{color:var(--gi);font:700 1.1rem var(--sans)}.open p{margin:.15rem 0;line-height:1.75}
 .more{margin-top:2.4rem;border-top:2px solid var(--gold);padding-top:.4rem}.mr{margin:0 0 1.6rem}.mrs{font-size:.95rem;color:var(--mut);margin:.2rem 0 0}
+.cc .z:only-child{grid-column:1/-1}

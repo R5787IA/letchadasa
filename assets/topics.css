@@ -31,3 +31,4 @@
 .hub .tl b{display:block;font:700 1.17rem/1.3 var(--serif);color:var(--h);margin-bottom:.15rem}.hub .tl span{color:var(--mut);font-size:.98rem}
 .hub [hidden]{display:none!important}
 .tart h3{scroll-margin-top:86px}.side .ch-toc:not(.gt) ol{max-height:60vh;overflow:auto}
+.fig{margin:1.5rem auto}.fig a{display:block}.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.fig figcaption{margin-top:.45rem;text-align:center;color:var(--mut);font:500 1rem/1.5 var(--sans)}

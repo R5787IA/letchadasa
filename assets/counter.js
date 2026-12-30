@@ -3,9 +3,9 @@
   var c=document.currentScript,GC='https://letchadasa-zohar.goatcounter.com',LIVE=location.hostname==='r5787ia.github.io';
   var P=location.pathname,L=(P.match(/\/(en|yi)\//)||[])[1]||'he',sfx=L==='he'?'':'/'+L;
   var W={
-    he:{one:'ביקור אחד',v:'ביקורים',w:'צפיות',s:'ביקורים',t:'נושאים',r:'✓ קראתי',m:'סימון כנקרא',all:'הכול',un:'לא קראתי',re:'קראתי',show:'להציג',p:function(a,b){return 'קראתם '+a+' מתוך '+b+' נושאים'},go:'לנושאים שעוד לא קראתם',none:'אין נושאים להצגה.',tag:'(עברית)'},
-    en:{one:'1 visit',v:'visits',w:'views',s:'visits',t:'topics',r:'✓ Read',m:'Mark as read',all:'All',un:'Unread',re:'Read',show:'Show',p:function(a,b){return 'You have read '+a+' of '+b+' topics'},go:'Topics you have not read yet',none:'No topics to show.',tag:'(אנגלית)'},
-    yi:{one:'איין באזוך',v:'באזוכן',w:'צוזען',s:'באזוכן',t:'נושאים',r:'✓ געליינט',m:'צייכענען ווי געליינט',all:'אלע',un:'נישט געליינט',re:'געליינט',show:'ווייזן',p:function(a,b){return 'איר האט געליינט '+a+' פון '+b+' נושאים'},go:'נושאים וואס איר האט נאך נישט געליינט',none:'נישטא קיין נושאים צו ווייזן.',tag:'(אידיש)'}
+    he:{sh:'שיתוף המאמר',wa:'וואטסאפ',ml:'מייל',fb:'הצעות ותיקונים',fs:'הצעה או תיקון למאמר: ',one:'ביקור אחד',v:'ביקורים',w:'צפיות',s:'ביקורים',t:'נושאים',r:'✓ קראתי',m:'סימון כנקרא',all:'הכול',un:'לא קראתי',re:'קראתי',show:'להציג',p:function(a,b){return 'קראתם '+a+' מתוך '+b+' נושאים'},go:'לנושאים שעוד לא קראתם',none:'אין נושאים להצגה.',tag:'(עברית)'},
+    en:{sh:'Share this article',wa:'WhatsApp',ml:'Email',fb:'Suggestions and corrections',fs:'Suggestion or correction: ',one:'1 visit',v:'visits',w:'views',s:'visits',t:'topics',r:'✓ Read',m:'Mark as read',all:'All',un:'Unread',re:'Read',show:'Show',p:function(a,b){return 'You have read '+a+' of '+b+' topics'},go:'Topics you have not read yet',none:'No topics to show.',tag:'(אנגלית)'},
+    yi:{sh:'טיילן דעם ארטיקל',wa:'וואטסאפ',ml:'אימעיל',fb:'הערות און תיקונים',fs:'הערה אדער תיקון צום ארטיקל: ',one:'איין באזוך',v:'באזוכן',w:'צוזען',s:'באזוכן',t:'נושאים',r:'✓ געליינט',m:'צייכענען ווי געליינט',all:'אלע',un:'נישט געליינט',re:'געליינט',show:'ווייזן',p:function(a,b){return 'איר האט געליינט '+a+' פון '+b+' נושאים'},go:'נושאים וואס איר האט נאך נישט געליינט',none:'נישטא קיין נושאים צו ווייזן.',tag:'(אידיש)'}
   }[L],N=203;
   function el(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e}
   function vis(n){return n===1?W.one:fmt(n)+' '+W.v}
@@ -51,6 +51,11 @@
     var vs=el('span','lt-v');f.appendChild(vs);
     get(path,function(n){vs.textContent=(f.firstChild===vs?'':' · ')+vis(Math.max(1,n))});
     var tl=$('.tools',root),art=$('article',root);
+    if(art){var hd=$('h1,h2',head).cloneNode(true);$$('.badge,.pages',hd).forEach(function(x){x.remove()});
+      var ti=hd.textContent.trim(),ln=$('link[rel=canonical]'),u=root===document?(ln?ln.href:location.href.split('#')[0]):location.href.split('#')[0]+'#'+root.id,E=encodeURIComponent;
+      var bx=el('div','lt-share'),lk=function(t,h,k){var a=el('a','btn'+(k||''),t);a.href=h;if(/^https/.test(h)){a.target='_blank';a.rel='noopener'}bx.appendChild(a)};
+      bx.appendChild(el('b',null,W.sh));lk(W.wa,'https://wa.me/?text='+E(ti+'\n'+u));lk(W.ml,'mailto:?subject='+E(ti)+'&body='+E(ti+'\n'+u));
+      lk(W.fb,'mailto:kopolovi000@gmail.com?subject='+E(W.fs+ti)+'&body='+E('\n\n'+u),' lt-fb');art.after(bx)}
     if(tl){var b=el('button','lt-rb');b.type='button';
       var paint=function(){b.textContent=R[key]?W.r:W.m;b.setAttribute('aria-pressed',!!R[key])};
       b.onclick=function(){off=true;setRead(key,!R[key])};document.addEventListener('lt-read',paint);paint();tl.appendChild(b)}

@@ -1,9 +1,104 @@
-/* מונה כניסות לכל נושא (GoatCounter). כל שפה נספרת בנפרד. */
+/* ביקורים וצפיות (GoatCounter), וסימון "קראתי" שנשמר רק בדפדפן של הקורא. */
 (function(){
-  var c=document.currentScript,m=location.pathname.match(/\/(?:(en|yi)\/)?topics\/([a-z0-9-]+)\.html$/);
-  if(!c||!m||m[2]==='index'||location.hostname!=='r5787ia.github.io')return;
-  window.goatcounter={path:'/topics/'+m[2]+(m[1]?'/'+m[1]:''),title:(c.dataset.t||document.title)+({en:' (אנגלית)',yi:' (אידיש)'}[m[1]]||' (עברית)')};
-  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
-  s.dataset.goatcounter='https://letchadasa-zohar.goatcounter.com/count';
-  document.body.appendChild(s);
+  var c=document.currentScript,GC='https://letchadasa-zohar.goatcounter.com',LIVE=location.hostname==='r5787ia.github.io';
+  var P=location.pathname,L=(P.match(/\/(en|yi)\//)||[])[1]||'he',sfx=L==='he'?'':'/'+L;
+  var W={
+    he:{one:'ביקור אחד',v:'ביקורים',w:'צפיות',s:'ביקורים',t:'נושאים',r:'✓ קראתי',m:'סימון כנקרא',all:'הכול',un:'לא קראתי',re:'קראתי',show:'להציג',p:function(a,b){return 'קראתם '+a+' מתוך '+b+' נושאים'},go:'לנושאים שעוד לא קראתם',none:'אין נושאים להצגה.',tag:'(עברית)'},
+    en:{one:'1 visit',v:'visits',w:'views',s:'visits',t:'topics',r:'✓ Read',m:'Mark as read',all:'All',un:'Unread',re:'Read',show:'Show',p:function(a,b){return 'You have read '+a+' of '+b+' topics'},go:'Topics you have not read yet',none:'No topics to show.',tag:'(אנגלית)'},
+    yi:{one:'איין באזוך',v:'באזוכן',w:'צוזען',s:'באזוכן',t:'נושאים',r:'✓ געליינט',m:'צייכענען ווי געליינט',all:'אלע',un:'נישט געליינט',re:'געליינט',show:'ווייזן',p:function(a,b){return 'איר האט געליינט '+a+' פון '+b+' נושאים'},go:'נושאים וואס איר האט נאך נישט געליינט',none:'נישטא קיין נושאים צו ווייזן.',tag:'(אידיש)'}
+  }[L],N=203;
+  function el(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e}
+  function vis(n){return n===1?W.one:fmt(n)+' '+W.v}
+  function fmt(n){return n.toLocaleString('en-US')}
+  function $(q,r){return (r||document).querySelector(q)}
+  function $$(q,r){return [].slice.call((r||document).querySelectorAll(q))}
+
+  /* --- ספירה --- */
+  var q=[];
+  function send(path,title){if(!LIVE)return;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title});else q.push([path,title])}
+  if(LIVE){
+    window.goatcounter={no_onload:true};
+    var s=el('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=GC+'/count';
+    s.onload=function(){
+      function flush(){if(document.visibilityState==='hidden')return;document.removeEventListener('visibilitychange',flush);q.splice(0).forEach(function(x){send(x[0],x[1])})}
+      document.addEventListener('visibilitychange',flush);flush()};
+    document.body.appendChild(s);
+  }
+  try{if(!sessionStorage.getItem('lt-visit')){sessionStorage.setItem('lt-visit','1');send('/visit','ביקור באתר')}}catch(e){send('/visit','ביקור באתר')}
+
+  /* --- קריאת מספרים, לאט ועם זיכרון של שעה --- */
+  var busy=0,jobs=[];
+  function get(path,cb){
+    try{var m=JSON.parse(sessionStorage.getItem('lt-c'+path));if(m&&Date.now()-m[1]<36e5)return cb(m[0])}catch(e){}
+    jobs.push([path,cb]);pump()}
+  function pump(){
+    if(busy>1||!jobs.length)return;busy++;var j=jobs.shift();
+    fetch(GC+'/counter/'+encodeURIComponent(j[0])+'.json',{credentials:'omit'}).then(function(r){
+      if(r.status===404)return 0;if(!r.ok)throw 0;return r.json().then(function(d){return parseInt(String(d.count).replace(/\D/g,''),10)||0})
+    }).then(function(n){try{sessionStorage.setItem('lt-c'+j[0],JSON.stringify([n,Date.now()]))}catch(e){}j[1](n)}).catch(function(){})
+      .then(function(){setTimeout(function(){busy--;pump()},220)})}
+
+  /* --- קראתי --- */
+  var R={};try{R=JSON.parse(localStorage.getItem('lt-read')||'{}')||{}}catch(e){}
+  function setRead(k,on){if(on)R[k]=1;else delete R[k];try{localStorage.setItem('lt-read',JSON.stringify(R))}catch(e){}
+    document.dispatchEvent(new Event('lt-read'))}
+  function nRead(){return Object.keys(R).filter(function(k){return k.indexOf('t:')===0}).length}
+
+  /* מאמר: מונה בכותרת, כפתור "קראתי", וסימון אוטומטי בהגעה לסוף */
+  function article(root,path,key){
+    var head=$('.phead',root),f=head&&$('.facts',head);if(!head)return;
+    if(!f){f=el('p','facts');($('.wrap',head)||head).appendChild(f)}
+    var vs=el('span','lt-v');f.appendChild(vs);
+    get(path,function(n){vs.textContent=(f.firstChild===vs?'':' · ')+vis(Math.max(1,n))});
+    var tl=$('.tools',root),art=$('article',root);
+    if(tl){var b=el('button','lt-rb');b.type='button';
+      var paint=function(){b.textContent=R[key]?W.r:W.m;b.setAttribute('aria-pressed',!!R[key])};
+      b.onclick=function(){off=true;setRead(key,!R[key])};document.addEventListener('lt-read',paint);paint();tl.appendChild(b)}
+    var off=false,t0=Date.now();
+    if(art&&window.IntersectionObserver){var end=el('i');end.setAttribute('aria-hidden','true');end.style.cssText='display:block;height:1px';art.after(end);
+      var seen=false,io=new IntersectionObserver(function(x){seen=x[0].isIntersecting;chk()});
+      var chk=function(){if(!seen||off||R[key])return;var w=15000-(Date.now()-t0);if(w>0)return void setTimeout(chk,w+50);setRead(key,true)};io.observe(end)}
+  }
+
+  /* שורת המספרים שבראש האתר */
+  function stats(after){
+    var d=el('div','lt-stats');
+    function item(l){var x=el('span'),b=el('b',null,'–');x.append(b,' '+l);d.appendChild(x);return b}
+    item(W.t).textContent=N;var w=item(W.w),v=item(W.s);after.after(d);
+    get('/visit',function(n){n=Math.max(1,n);v.textContent=fmt(n);get('TOTAL',function(t){w.textContent=fmt(Math.max(n,t-n))})});
+    return d}
+
+  var m;
+  if((m=P.match(/\/(topics|chapters|hayadata)\/([a-z0-9-]+)\.html$/))&&m[2]!=='index'){
+    var path='/'+m[1]+'/'+m[2]+sfx;
+    send(path,(c.dataset.t||document.title)+(m[1]==='topics'?' '+W.tag:''));
+    article(document,path,{topics:'t:',chapters:'f:',hayadata:'h:'}[m[1]]+m[2]);
+  }else if(/\/topics\/(index\.html)?$/.test(P)){
+    send('/topics-index'+sfx,'כל הנושאים '+W.tag);
+    var hub=$('.hub')||$('main'),inp=$('#tq');if(inp)stats(inp);
+    var bar=el('div','lt-bar'),pr=el('p','lt-pr'),mt=el('span','lt-mt'),mi=el('i'),fl=el('div','lt-fl'),no=el('p','rfh',W.none),mode='all',cards=$$('.gate .tl a');
+    mt.appendChild(mi);fl.appendChild(el('span',null,W.show));
+    [['all',W.all],['un',W.un],['re',W.re]].forEach(function(o){var b=el('button',null,o[1]);b.type='button';b.dataset.m=o[0];b.onclick=function(){mode=o[0];draw()};fl.appendChild(b)});
+    bar.append(pr,mt,fl);hub.prepend(bar);bar.after(no);
+    var slug=function(a){return a.getAttribute('href').replace(/\.html.*$/,'')};
+    var draw=function(){var n=nRead();pr.textContent=W.p(n,N);mi.style.width=n/N*100+'%';
+      $$('button',fl).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});
+      cards.forEach(function(a){var r=!!R['t:'+slug(a)];a.classList.toggle('lt-read',r);$('.lt-ck',a).textContent=r?W.r:'';a.classList.toggle('rfh',mode==='un'?r:mode==='re'?!r:false)});
+      var any=false;$$('.gate').forEach(function(g){var k=$$('.tl a',g).some(function(a){return!a.hidden&&!a.classList.contains('rfh')});g.classList.toggle('rfh',!k&&mode!=='all');any=any||k});
+      no.classList.toggle('rfh',any||mode==='all')};
+    cards.forEach(function(a){var f=el('em','lt-cf');f.append(el('span','lt-n'),el('span','lt-ck'));a.appendChild(f)});
+    if(location.hash==='#unread')mode='un';
+    draw();document.addEventListener('lt-read',draw);if(inp)inp.addEventListener('input',function(){setTimeout(draw)});
+    if(window.IntersectionObserver){var io=new IntersectionObserver(function(x){x.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+      get('/topics/'+slug(e.target)+sfx,function(n){$('.lt-n',e.target).textContent=vis(n)})})});cards.forEach(function(a){io.observe(a)})}
+  }else if($('.hero')){
+    send('/home'+sfx,'דף הבית '+W.tag);
+    var by=$('.hero .by');if(by){var st=stats(by),me=el('p','lt-me'),a=el('a',null,W.go),tx=el('span');a.href='topics/index.html#unread';me.append(tx,' · ',a);st.after(me);
+      var dm=function(){tx.textContent=W.p(nRead(),N);$$('button.row').forEach(function(b){var k=(b.getAttribute('onclick')||'').match(/'([\w-]+)'/);if(k)b.classList.toggle('lt-read',!!R['c:'+k[1]])})};dm();document.addEventListener('lt-read',dm)}
+    var last='home',done={},pan=function(){var p=$('.section-panel.active');if(!p||p.id===last)return;last=p.id;if(p.id==='home')return;
+      var h=$('.phead h2,.phead h1,h2',p),path='/ch/'+p.id+sfx,t=h?h.textContent.trim().slice(0,90):p.id;send(path,t+' '+W.tag);
+      if(!done[p.id]&&$('article',p)){done[p.id]=1;article(p,path,'c:'+p.id)}};
+    pan();var mo=new MutationObserver(pan);$$('.section-panel').forEach(function(p){mo.observe(p,{attributes:true,attributeFilter:['class']})});
+  }
+  addEventListener('storage',function(e){if(e.key==='lt-read'){try{R=JSON.parse(e.newValue||'{}')||{}}catch(x){}document.dispatchEvent(new Event('lt-read'))}});
 })();

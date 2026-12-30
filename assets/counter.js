@@ -3,8 +3,8 @@
   var c=document.currentScript,GC='https://letchadasa-zohar.goatcounter.com',LIVE=location.hostname==='r5787ia.github.io';
   var P=location.pathname,L=(P.match(/\/(en|yi)\//)||[])[1]||'he',sfx=L==='he'?'':'/'+L;
   var W={
-    he:{sh:'שיתוף המאמר',wa:'וואטסאפ',ml:'מייל',fb:'הצעות ותיקונים',fs:'הצעה או תיקון למאמר: ',one:'ביקור אחד',v:'ביקורים',w:'צפיות',s:'ביקורים',t:'נושאים',r:'✓ קראתי',m:'סימון כנקרא',all:'הכול',un:'לא קראתי',re:'קראתי',show:'להציג',p:function(a,b){return 'קראתם '+a+' מתוך '+b+' נושאים'},go:'לנושאים שעוד לא קראתם',none:'אין נושאים להצגה.',tag:'(עברית)'},
-    en:{sh:'Share this article',wa:'WhatsApp',ml:'Email',fb:'Suggestions and corrections',fs:'Suggestion or correction: ',one:'1 visit',v:'visits',w:'views',s:'visits',t:'topics',r:'✓ Read',m:'Mark as read',all:'All',un:'Unread',re:'Read',show:'Show',p:function(a,b){return 'You have read '+a+' of '+b+' topics'},go:'Topics you have not read yet',none:'No topics to show.',tag:'(אנגלית)'},
+    he:{pa:function(a,b){return 'קראתם '+a+' מתוך '+b+' מאמרים: נושאים, פרקים ו"הידעת?"'},sh:'שיתוף המאמר',wa:'וואטסאפ',ml:'מייל',fb:'הצעות ותיקונים',fs:'הצעה או תיקון למאמר: ',one:'ביקור אחד',v:'ביקורים',w:'צפיות',s:'ביקורים',t:'נושאים',r:'✓ קראתי',m:'סימון כנקרא',all:'הכול',un:'לא קראתי',re:'קראתי',show:'להציג',p:function(a,b){return 'קראתם '+a+' מתוך '+b+' נושאים'},go:'לנושאים שעוד לא קראתם',none:'אין נושאים להצגה.',tag:'(עברית)'},
+    en:{pa:function(a,b){return 'You have read '+a+' of '+b+' articles: topics and chapters'},sh:'Share this article',wa:'WhatsApp',ml:'Email',fb:'Suggestions and corrections',fs:'Suggestion or correction: ',one:'1 visit',v:'visits',w:'views',s:'visits',t:'topics',r:'✓ Read',m:'Mark as read',all:'All',un:'Unread',re:'Read',show:'Show',p:function(a,b){return 'You have read '+a+' of '+b+' topics'},go:'Topics you have not read yet',none:'No topics to show.',tag:'(אנגלית)'},
     yi:{sh:'טיילן דעם ארטיקל',wa:'וואטסאפ',ml:'אימעיל',fb:'הערות און תיקונים',fs:'הערה אדער תיקון צום ארטיקל: ',one:'איין באזוך',v:'באזוכן',w:'צוזען',s:'באזוכן',t:'נושאים',r:'✓ געליינט',m:'צייכענען ווי געליינט',all:'אלע',un:'נישט געליינט',re:'געליינט',show:'ווייזן',p:function(a,b){return 'איר האט געליינט '+a+' פון '+b+' נושאים'},go:'נושאים וואס איר האט נאך נישט געליינט',none:'נישטא קיין נושאים צו ווייזן.',tag:'(אידיש)'}
   }[L],N=203;
   function el(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e}
@@ -77,7 +77,7 @@
   if((m=P.match(/\/(topics|chapters|hayadata)\/([a-z0-9-]+)\.html$/))&&m[2]!=='index'){
     var path='/'+m[1]+'/'+m[2]+sfx;
     send(path,(c.dataset.t||document.title)+(m[1]==='topics'?' '+W.tag:''));
-    article(document,path,{topics:'t:',chapters:'f:',hayadata:'h:'}[m[1]]+m[2]);
+    article(document,path,m[1]==='chapters'?(/^(ch|dm)/.test(m[2])?'c:'+m[2]:m[2]==='intro-b'?'c:intro':'f:'+m[2]):{topics:'t:',hayadata:'h:'}[m[1]]+m[2]);
   }else if(/\/topics\/(index\.html)?$/.test(P)){
     send('/topics-index'+sfx,'כל הנושאים '+W.tag);
     var hub=$('.hub')||$('main'),inp=$('#tq');if(inp)stats(inp);
@@ -98,15 +98,19 @@
       get('/topics/'+slug(e.target)+sfx,function(n){$('.lt-n',e.target).textContent=vis(n)})})});cards.forEach(function(a){io.observe(a)})}
   }else if($('.hero')){
     send('/home'+sfx,'דף הבית '+W.tag);
-    var by=$('.hero .by');if(by){var st=stats(by),me=el('p','lt-me'),a=el('a',null,W.go),tx=el('span');a.href='topics/index.html#unread';me.append(tx,' · ',a);st.after(me);
-      var dm=function(){tx.textContent=W.p(nRead(),N);};dm();document.addEventListener('lt-read',dm)}
+    var LS,by=$('.hero .by');if(by){var st=stats(by),me=el('p','lt-me'),a=el('a',null,W.go),tx=el('span');a.href='topics/index.html#unread';me.append(tx,' · ',a);st.after(me);
+      var dm=function(){
+        /* נושאים + פרקים + "הידעת?" (כל דף נספר פעם אחת) */
+        var x={};(LS||[]).forEach(function(o){if(o.key.indexOf('t:'))x[o.key]=1});var ks=Object.keys(x),got=nRead()+ks.filter(function(k){return R[k]}).length;
+        tx.textContent=(ks.length?W.pa:W.p)(got,N+ks.length)};dm();document.addEventListener('lt-read',dm)}
     /* מספרים וסימון "קראתי" ברשימת הפרקים ובטבלת "הידעת?" */
-    var LS=[];
+    LS=[];
     $$('button.row').forEach(function(b){var k=(b.getAttribute('onclick')||'').match(/'([\w-]+)'/);if(!k)return;
       var ps=['/ch/'+k[1]+sfx];$$('#'+k[1]+' .full[data-src]').forEach(function(d){var x=(d.dataset.src||'').match(/chapters\/([\w-]+)\.html/);if(x)ps.push('/chapters/'+x[1]+sfx)});
       LS.push({at:b,key:'c:'+k[1],ps:ps})});
     $$('#hayadata td a').forEach(function(x){var k=x.getAttribute('href').match(/(topics|hayadata|chapters)\/([a-z0-9-]+)\.html/);if(k)LS.push({at:x.parentNode,key:{topics:'t:',chapters:'f:',hayadata:'h:'}[k[1]]+k[2],ps:['/'+k[1]+'/'+k[2]+sfx]})});
     LS.forEach(function(o){var f=el('em','lt-cf lt-li');o.n=el('span','lt-n');o.c=el('span','lt-ck');f.append(o.n,o.c);o.at.appendChild(f)});
+    document.dispatchEvent(new Event('lt-read'));
     var dl=function(){LS.forEach(function(o){o.c.textContent=R[o.key]?W.r:''})};dl();document.addEventListener('lt-read',dl);
     if(window.IntersectionObserver){var lo=new IntersectionObserver(function(x){x.forEach(function(e){if(!e.isIntersecting)return;lo.unobserve(e.target);
       LS.forEach(function(o){if(o.at!==e.target)return;var t=0,left=o.ps.length;o.ps.forEach(function(p){get(p,function(n){t+=n;if(!--left)o.n.textContent=vis(t)})})})})});LS.forEach(function(o){lo.observe(o.at)})}

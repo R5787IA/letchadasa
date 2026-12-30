@@ -99,7 +99,17 @@
   }else if($('.hero')){
     send('/home'+sfx,'דף הבית '+W.tag);
     var by=$('.hero .by');if(by){var st=stats(by),me=el('p','lt-me'),a=el('a',null,W.go),tx=el('span');a.href='topics/index.html#unread';me.append(tx,' · ',a);st.after(me);
-      var dm=function(){tx.textContent=W.p(nRead(),N);$$('button.row').forEach(function(b){var k=(b.getAttribute('onclick')||'').match(/'([\w-]+)'/);if(k)b.classList.toggle('lt-read',!!R['c:'+k[1]])})};dm();document.addEventListener('lt-read',dm)}
+      var dm=function(){tx.textContent=W.p(nRead(),N);};dm();document.addEventListener('lt-read',dm)}
+    /* מספרים וסימון "קראתי" ברשימת הפרקים ובטבלת "הידעת?" */
+    var LS=[];
+    $$('button.row').forEach(function(b){var k=(b.getAttribute('onclick')||'').match(/'([\w-]+)'/);if(!k)return;
+      var ps=['/ch/'+k[1]+sfx];$$('#'+k[1]+' .full[data-src]').forEach(function(d){var x=(d.dataset.src||'').match(/chapters\/([\w-]+)\.html/);if(x)ps.push('/chapters/'+x[1]+sfx)});
+      LS.push({at:b,key:'c:'+k[1],ps:ps})});
+    $$('#hayadata td a').forEach(function(x){var k=x.getAttribute('href').match(/(topics|hayadata|chapters)\/([a-z0-9-]+)\.html/);if(k)LS.push({at:x.parentNode,key:{topics:'t:',chapters:'f:',hayadata:'h:'}[k[1]]+k[2],ps:['/'+k[1]+'/'+k[2]+sfx]})});
+    LS.forEach(function(o){var f=el('em','lt-cf lt-li');o.n=el('span','lt-n');o.c=el('span','lt-ck');f.append(o.n,o.c);o.at.appendChild(f)});
+    var dl=function(){LS.forEach(function(o){o.c.textContent=R[o.key]?W.r:''})};dl();document.addEventListener('lt-read',dl);
+    if(window.IntersectionObserver){var lo=new IntersectionObserver(function(x){x.forEach(function(e){if(!e.isIntersecting)return;lo.unobserve(e.target);
+      LS.forEach(function(o){if(o.at!==e.target)return;var t=0,left=o.ps.length;o.ps.forEach(function(p){get(p,function(n){t+=n;if(!--left)o.n.textContent=vis(t)})})})})});LS.forEach(function(o){lo.observe(o.at)})}
     var last='home',done={},pan=function(){var p=$('.section-panel.active');if(!p||p.id===last)return;last=p.id;if(p.id==='home')return;
       var h=$('.phead h2,.phead h1,h2',p),path='/ch/'+p.id+sfx,t=h?h.textContent.trim().slice(0,90):p.id;send(path,t+' '+W.tag);
       if(!done[p.id]&&$('article',p)){done[p.id]=1;article(p,path,'c:'+p.id)}};

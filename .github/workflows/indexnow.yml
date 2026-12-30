@@ -1,0 +1,30 @@
+name: Notify search engines (IndexNow)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: sitemap.xml
+          sparse-checkout-cone-mode: false
+      - name: Wait for the key file to be live, then submit all sitemap URLs
+        env:
+          KEY: f3e2a2a13b2f4c9326b098571099f59e
+          BASE: https://r5787ia.github.io/letchadasa
+        run: |
+          for i in $(seq 1 40); do
+            [ "$(curl -sf "$BASE/$KEY.txt")" = "$KEY" ] && ok=1 && break
+            sleep 15
+          done
+          [ "${ok:-}" = 1 ] || { echo "Key file is not live"; exit 1; }
+          grep -oP '(?<=<loc>)[^<]+' sitemap.xml | jq -Rn --arg k "$KEY" --arg b "$BASE" \
+            '{host:"r5787ia.github.io", key:$k, keyLocation:($b+"/"+$k+".txt"), urlList:[inputs]}' > body.json
+          curl -sS --fail-with-body -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' \
+            --data @body.json https://api.indexnow.org/indexnow

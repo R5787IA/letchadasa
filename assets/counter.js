@@ -26,16 +26,18 @@
   }
   try{if(!sessionStorage.getItem('lt-visit')){sessionStorage.setItem('lt-visit','1');send('/visit','ביקור באתר')}}catch(e){send('/visit','ביקור באתר')}
 
-  /* --- קריאת מספרים, לאט ועם זיכרון של שעה --- */
+  /* --- קריאת מספרים, לאט ועם זיכרון של עשר דקות ---
+     בלי תאריך התחלה השירות מחזיר מספר ישן במשך שעות. לכן שולחים תאריך שקדם לפתיחת המונה, ומחליפים אותו כל עשר דקות. */
+  var ST=new Date(Date.UTC(2026,0,1)+Math.floor(Date.now()/6e5)%300*864e5).toISOString().slice(0,10);
   var busy=0,jobs=[];
   function get(path,cb){
-    try{var m=JSON.parse(sessionStorage.getItem('lt-c'+path));if(m&&Date.now()-m[1]<36e5)return cb(m[0])}catch(e){}
+    try{var m=JSON.parse(sessionStorage.getItem('lt-d'+path));if(m&&Date.now()-m[1]<6e5)return cb(m[0])}catch(e){}
     jobs.push([path,cb]);pump()}
   function pump(){
     if(busy>1||!jobs.length)return;busy++;var j=jobs.shift();
-    fetch(GC+'/counter/'+encodeURIComponent(j[0])+'.json',{credentials:'omit'}).then(function(r){
+    fetch(GC+'/counter/'+encodeURIComponent(j[0])+'.json?start='+ST,{credentials:'omit'}).then(function(r){
       if(r.status===404)return 0;if(!r.ok)throw 0;return r.json().then(function(d){return parseInt(String(d.count).replace(/\D/g,''),10)||0})
-    }).then(function(n){try{sessionStorage.setItem('lt-c'+j[0],JSON.stringify([n,Date.now()]))}catch(e){}j[1](n)}).catch(function(){})
+    }).then(function(n){try{sessionStorage.setItem('lt-d'+j[0],JSON.stringify([n,Date.now()]))}catch(e){}j[1](n)}).catch(function(){})
       .then(function(){setTimeout(function(){busy--;pump()},220)})}
 
   /* --- קראתי --- */
@@ -68,9 +70,9 @@
   /* שורת המספרים שבראש האתר */
   function stats(after){
     var d=el('div','lt-stats');
-    function item(l){var x=el('span'),b=el('b',null,'–');x.append(b,' '+l);d.appendChild(x);return b}
-    item(W.t).textContent=N;var w=item(W.w),v=item(W.s);after.after(d);
-    get('/visit',function(n){n=Math.max(1,n);v.textContent=fmt(n);get('TOTAL',function(t){w.textContent=fmt(Math.max(n,t-n))})});
+    function item(l){var x=el('span'),b=el('b',null,l===W.w?'':'–');x.append(b,' '+l);d.appendChild(x);return b}
+    item(W.t).textContent=N;item(W.w).className='lt-wb';var v=item(W.s);after.after(d);
+    get('/visit',function(n){n=Math.max(1,n);v.textContent=fmt(n)});
     return d}
 
   var m;

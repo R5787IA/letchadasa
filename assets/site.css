@@ -398,3 +398,6 @@ a.tl0{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 .tx li b{display:block;font:700 1.1rem/1.35 var(--serif)}.tx li small{display:block;font-size:.98rem;opacity:.86}
 @media(max-width:820px){.tx-g{grid-template-columns:minmax(0,1fr)}.b-deep .tx li a{grid-template-columns:5.6rem minmax(0,1fr);gap:0 1rem}}
 .tx0{margin-top:.6rem;border:0;padding:0}
+
+/* הצפיות שבראש האתר: אותה תמונת מונה שבתחתית, ולכן אותו מספר ואותה ספירה */
+.lt-stats .lt-wb::before{content:url("https://visitor-badge.laobi.icu/badge?page_id=r5787ia.letchadasa.site&left_text=%20&left_color=%23b8892f&right_color=%23b8892f");display:inline-block;vertical-align:middle;line-height:0}

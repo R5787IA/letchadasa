@@ -57,7 +57,7 @@
       var ti=hd.textContent.trim(),ln=$('link[rel=canonical]'),u=root===document?(ln?ln.href:location.href.split('#')[0]):location.href.split('#')[0]+'#'+root.id,E=encodeURIComponent;
       var bx=el('div','lt-share'),lk=function(t,h,k){var a=el('a','btn'+(k||''),t);a.href=h;if(/^https/.test(h)){a.target='_blank';a.rel='noopener'}bx.appendChild(a)};
       bx.appendChild(el('b',null,W.sh));lk(W.wa,'https://wa.me/?text='+E(ti+'\n'+u));lk(W.ml,'mailto:?subject='+E(ti)+'&body='+E(ti+'\n'+u));
-      lk(W.fb,'mailto:kopolovi000@gmail.com?subject='+E(W.fs+ti)+'&body='+E('\n\n'+u),' lt-fb');var pg=$('.ch-pager',root);if(pg)pg.before(bx);else art.after(bx)}
+      lk(W.fb,'mailto:kopolovi000@gmail.com?subject='+E(W.fs+ti)+'&body='+E('\n\n'+u),' lt-fb');/*ltq*/if(m[1]==='topics')more(bx);var pg=$('.ch-pager',root);if(pg)pg.before(bx);else art.after(bx)}
     if(tl){var b=el('button','lt-rb');b.type='button';
       var paint=function(){b.textContent=R[key]?W.r:W.m;b.setAttribute('aria-pressed',!!R[key])};
       b.onclick=function(){off=true;setRead(key,!R[key])};document.addEventListener('lt-read',paint);paint();tl.appendChild(b)}
@@ -66,6 +66,12 @@
       var seen=false,io=new IntersectionObserver(function(x){seen=x[0].isIntersecting;chk()});
       var chk=function(){if(!seen||off||R[key])return;var w=15000-(Date.now()-t0);if(w>0)return void setTimeout(chk,w+50);setRead(key,true)};io.observe(end)}
   }
+
+  /* בסוף כל נושא: נושא בהפתעה וחידון */
+  function more(bx){var up=L==='he'?'../':'../../',X={he:['נושא בהפתעה','לחידון'],en:['Surprise topic','Take the quiz'],yi:['אן ענין צום איבערראשן','צום קוויז']}[L];
+    var a=el('a','btn lt-sp',X[0]),b=el('a','btn lt-qz',X[1]);a.href='index.html';b.href='../quiz/index.html';
+    a.onclick=function(e){if(e.ctrlKey||e.metaKey)return;e.preventDefault();fetch(up+'assets/topics-'+L+'.json').then(function(r){return r.json()}).then(function(T){var U=T.filter(function(o){return!R['t:'+o[0]]&&o[0]!==m[2]});if(!U.length)U=T;location.href=U[Math.floor(Math.random()*U.length)][0]+'.html'}).catch(function(){location.href='index.html'})};
+    var k=el('i');k.style.cssText='flex-basis:100%;height:0';bx.append(k,a,b)}
 
   /* שורת המספרים שבראש האתר */
   function stats(after){
@@ -98,6 +104,7 @@
     draw();document.addEventListener('lt-read',draw);if(inp)inp.addEventListener('input',function(){setTimeout(draw)});
     if(window.IntersectionObserver){var io=new IntersectionObserver(function(x){x.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
       get('/topics/'+slug(e.target)+sfx,function(n){$('.lt-n',e.target).textContent=vis(n)})})});cards.forEach(function(a){io.observe(a)})}
+  }else if(/\/quiz\//.test(P)){send('/quiz'+sfx,'חידון '+W.tag);
   }else if($('.hero')){
     send('/home'+sfx,'דף הבית '+W.tag);
     var LS,by=$('.hero .by');if(by){var st=stats(by),me=el('p','lt-me'),a=el('a',null,W.go),tx=el('span');a.href='topics/index.html#unread';me.append(tx,' · ',a);st.after(me);

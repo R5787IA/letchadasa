@@ -166,3 +166,10 @@ footer{background:#051d24;border-top:1px solid rgba(243,211,145,.35)}footer .wra
 .hub .tl.f{animation:none}[data-theme=dark] .hub .th.sc{filter:brightness(.85)}
 .hub section:has(a[hidden]) .gs,.hub section:has(a.rfh) .gs{display:none}
 @media(max-width:620px){.hub .tl .gs{font-size:1.25rem;margin:1.1rem 0 0}.hub .th.tn{font-size:1.12rem;line-height:1.2}.hub .tl .th.tn span{display:block;font:inherit;color:var(--gold2);opacity:1;margin:0;padding:0 .5rem 1.4rem}.hub .th.tn::after{inset:5px;width:auto;height:auto;border-radius:8px}.hub .th small{inset-inline:6px;inset-block-end:9px;font-size:.66rem;padding:.3rem .2rem;text-align:center;white-space:normal}}
+/*hmap*/
+.lead.pq{max-width:46rem;margin-top:.6rem}.hmap{margin-top:3.2rem}.hmap>h3{font:700 1.7rem/1.3 var(--serif);color:var(--h);margin:0 0 1rem}
+.hmap details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}.hmap details[open]{box-shadow:var(--sh);border-color:var(--gold)}
+.hmap summary{display:flex;align-items:center;gap:1rem;padding:.95rem 1.3rem;cursor:pointer;list-style:none}.hmap summary::-webkit-details-marker{display:none}
+.hmap summary i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gg);color:#23180a;font:800 1.15rem/1 var(--serif)}.hmap summary b{flex:1;font:700 1.25rem/1.35 var(--serif);color:var(--h)}.hmap summary small{color:var(--mut);white-space:nowrap}.hmap summary::after{content:"+";font:400 1.6rem/1 var(--sans);color:var(--gi);width:1ch}.hmap details[open] summary::after{content:"–"}
+.hg{columns:3 280px;column-gap:2.4rem;padding:.4rem 1.5rem 1.5rem;border-top:1px solid var(--line)}.hg>div{break-inside:avoid;padding-top:1rem}.hg h4{font:700 1rem/1.4 var(--sans);color:var(--gi);margin:0 0 .35rem}.hg ol{list-style:none;margin:0;padding:0}.hg li{margin:0;padding:0}.hg a{display:block;padding:.38rem 0;color:var(--ink);text-decoration:none;line-height:1.45;border-bottom:1px solid var(--line)}.hg a:hover{color:var(--gi)}
+@media(max-width:620px){.hmap summary{padding:.8rem .9rem;gap:.7rem}.hmap summary b{font-size:1.08rem}.hg{padding:.2rem 1rem 1.1rem}}

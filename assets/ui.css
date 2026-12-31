@@ -173,3 +173,14 @@ footer{background:#051d24;border-top:1px solid rgba(243,211,145,.35)}footer .wra
 .hmap summary i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gg);color:#23180a;font:800 1.15rem/1 var(--serif)}.hmap summary b{flex:1;font:700 1.25rem/1.35 var(--serif);color:var(--h)}.hmap summary small{color:var(--mut);white-space:nowrap}.hmap summary::after{content:"+";font:400 1.6rem/1 var(--sans);color:var(--gi);width:1ch}.hmap details[open] summary::after{content:"–"}
 .hg{columns:3 280px;column-gap:2.4rem;padding:.4rem 1.5rem 1.5rem;border-top:1px solid var(--line)}.hg>div{break-inside:avoid;padding-top:1rem}.hg h4{font:700 1rem/1.4 var(--sans);color:var(--gi);margin:0 0 .35rem}.hg ol{list-style:none;margin:0;padding:0}.hg li{margin:0;padding:0}.hg a{display:block;padding:.38rem 0;color:var(--ink);text-decoration:none;line-height:1.45;border-bottom:1px solid var(--line)}.hg a:hover{color:var(--gi)}
 @media(max-width:620px){.hmap summary{padding:.8rem .9rem;gap:.7rem}.hmap summary b{font-size:1.08rem}.hg{padding:.2rem 1rem 1.1rem}}
+
+/*ord*/
+.tart:has(>h2~h2){counter-reset:sec}.tart:has(>h2~h2)>h2{counter-increment:sec}
+.tart:has(>h2~h2)>h2::before{content:counter(sec);width:auto;height:auto;background:none;font:700 .62em/1 var(--serif);color:var(--gi);margin-bottom:.5rem}
+.tart>h2.nn{counter-increment:none}.tart>h2.nn::before{content:"";width:40px;height:3px;background:var(--gg)}
+.tart>.part{max-width:none;margin:3.6rem 0 -1.6rem;padding:.75rem 0;border-block:1px solid var(--line);color:var(--gi);font:700 1.2rem/1.4 var(--serif)}.tart>.part:first-child{margin-top:.5rem}
+.side .ch-toc:not(.gt) ol{counter-reset:sec}.side .ch-toc:not(.gt) li:not(.pt){counter-increment:sec}
+.side .ch-toc:not(.gt) li:not(.pt) a{display:flex;gap:.55rem}.side .ch-toc:not(.gt) li:not(.pt) a::before{content:counter(sec) ".";flex:none;color:var(--gi)}
+.ch-toc .pt{padding:.9rem 1.05rem .2rem;font-weight:700;color:var(--h);font-size:1rem}.ch-toc .pt:first-child{padding-top:.1rem}
+.ch-toc.nn li a::before{display:none!important}
+.hg ol{list-style:none}.hg li{display:flex;gap:.6rem;align-items:baseline}.hg li::before{content:attr(value) ".";flex:none;min-width:1.9em;color:var(--gi);font-weight:600}.hg li a{flex:1}

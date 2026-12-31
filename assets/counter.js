@@ -6,7 +6,7 @@
     he:{pa:function(a,b){return 'קראתם '+a+' מתוך '+b+' מאמרים: נושאים, פרקים ו"הידעת?"'},sh:'שיתוף המאמר',wa:'וואטסאפ',ml:'מייל',fb:'הצעות ותיקונים',fs:'הצעה או תיקון למאמר: ',one:'ביקור אחד',v:'ביקורים',w:'צפיות',s:'ביקורים',t:'נושאים',r:'✓ קראתי',m:'סימון כנקרא',all:'הכול',un:'לא קראתי',re:'קראתי',show:'להציג',p:function(a,b){return 'קראתם '+a+' מתוך '+b+' נושאים'},go:'לנושאים שעוד לא קראתם',none:'אין נושאים להצגה.',tag:'(עברית)'},
     en:{pa:function(a,b){return 'You have read '+a+' of '+b+' articles: topics and chapters'},sh:'Share this article',wa:'WhatsApp',ml:'Email',fb:'Suggestions and corrections',fs:'Suggestion or correction: ',one:'1 visit',v:'visits',w:'views',s:'visits',t:'topics',r:'✓ Read',m:'Mark as read',all:'All',un:'Unread',re:'Read',show:'Show',p:function(a,b){return 'You have read '+a+' of '+b+' topics'},go:'Topics you have not read yet',none:'No topics to show.',tag:'(אנגלית)'},
     yi:{sh:'טיילן דעם ארטיקל',wa:'וואטסאפ',ml:'אימעיל',fb:'הערות און תיקונים',fs:'הערה אדער תיקון צום ארטיקל: ',one:'איין באזוך',v:'באזוכן',w:'צוזען',s:'באזוכן',t:'נושאים',r:'✓ געליינט',m:'צייכענען ווי געליינט',all:'אלע',un:'נישט געליינט',re:'געליינט',show:'ווייזן',p:function(a,b){return 'איר האט געליינט '+a+' פון '+b+' נושאים'},go:'נושאים וואס איר האט נאך נישט געליינט',none:'נישטא קיין נושאים צו ווייזן.',tag:'(אידיש)'}
-  }[L],N=203;
+  }[L],N=L==='he'?204:203;
   function el(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e}
   function vis(n){return n===1?W.one:fmt(n)+' '+W.v}
   function fmt(n){return n.toLocaleString('en-US')}

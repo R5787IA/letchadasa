@@ -57,7 +57,7 @@
       var ti=hd.textContent.trim(),ln=$('link[rel=canonical]'),u=root===document?(ln?ln.href:location.href.split('#')[0]):location.href.split('#')[0]+'#'+root.id,E=encodeURIComponent;
       var bx=el('div','lt-share'),lk=function(t,h,k){var a=el('a','btn'+(k||''),t);a.href=h;if(/^https/.test(h)){a.target='_blank';a.rel='noopener'}bx.appendChild(a)};
       bx.appendChild(el('b',null,W.sh));lk(W.wa,'https://wa.me/?text='+E(ti+'\n'+u));lk(W.ml,'mailto:?subject='+E(ti)+'&body='+E(ti+'\n'+u));
-      lk(W.fb,'mailto:kopolovi000@gmail.com?subject='+E(W.fs+ti)+'&body='+E('\n\n'+u),' lt-fb');art.after(bx)}
+      lk(W.fb,'mailto:kopolovi000@gmail.com?subject='+E(W.fs+ti)+'&body='+E('\n\n'+u),' lt-fb');var pg=$('.ch-pager',root);if(pg)pg.before(bx);else art.after(bx)}
     if(tl){var b=el('button','lt-rb');b.type='button';
       var paint=function(){b.textContent=R[key]?W.r:W.m;b.setAttribute('aria-pressed',!!R[key])};
       b.onclick=function(){off=true;setRead(key,!R[key])};document.addEventListener('lt-read',paint);paint();tl.appendChild(b)}

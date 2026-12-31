@@ -33,7 +33,7 @@
 .tart h3{scroll-margin-top:86px}.side .ch-toc:not(.gt) ol{max-height:60vh;overflow:auto}
 .fig{margin:1.5rem auto}.fig a{display:block}.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.fig figcaption{margin-top:.45rem;text-align:center;color:var(--mut);font:500 1rem/1.5 var(--sans)}
 .open{background:var(--sand);border-inline-start:5px solid var(--gold);border-radius:12px;padding:.8rem 1.3rem;margin:0 0 1.3rem;max-width:56em}.open b{color:var(--gi);font:700 1.1rem var(--sans)}.open p{margin:.15rem 0;line-height:1.75}
-.ctx{margin:0 0 .7rem;font-weight:600;line-height:1.7}
+.ctx{margin:1.2rem 0 .7rem;line-height:1.75}
 .more{margin-top:2.4rem;border-top:2px solid var(--gold);padding-top:.4rem}.mr{margin:0 0 1.6rem}.mrs{font-size:.95rem;color:var(--mut);margin:.2rem 0 0}
 .cc .z:only-child{grid-column:1/-1}
 
@@ -41,3 +41,4 @@
 .tart .ftoc{background:var(--sand);border-radius:12px;padding:.4rem 1.3rem;margin:0 0 1.6rem}.tart .ftoc summary{cursor:pointer;font-weight:700;color:var(--gi);min-height:44px;display:flex;align-items:center}.tart .ftoc ol{columns:2;column-gap:40px;margin:.2rem 0 .8rem;padding-inline-start:1.6em}.tart .ftoc li{margin:.25rem 0;break-inside:avoid}@media(max-width:760px){.tart .ftoc ol{columns:1}}
 .tart .cmp h3.cmt{margin:0;padding:.75rem 1.2rem;background:var(--deep);color:var(--gold2);font-size:1.2em}.tart .cmp h3::before{display:none}.tart .cc h4{margin:0 0 .3rem;font:700 1rem var(--sans);color:var(--gi)}.tart .cc h4 small{display:block;color:var(--mut);font-weight:600;font-size:.95rem}
 .tart .ftoc summary::before{content:"+";margin-inline-end:.5rem;font-size:1.3rem}.tart .ftoc[open] summary::before{content:"−"}
+/*un*/.open .bi{border-top:1px solid var(--line);margin-top:.7rem;padding-top:.5rem}.open .bi p{margin:.1rem 0}.tart .ld{margin:1.4rem 0 .4rem;font-weight:700}.tart>*+.cmp{margin-top:1.4rem}.tart h2+.ctx,.tart h2+.ld{margin-top:.2rem}.tart .table-container{margin:1rem 0 1.4rem}.tart+.fns,.fns+.gls,.tart+.gls{margin-top:2rem}

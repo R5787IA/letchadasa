@@ -240,7 +240,7 @@ tbody td:first-child,td.k{font-weight:700;color:var(--gi)}
 /* infographics */
 .infg-grid,.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
 .infg-card{display:block;text-decoration:none;color:var(--ink);line-height:1.4;font-family:var(--sans)}
-.infg-card img{width:100%;height:320px;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 8px 22px rgba(20,40,40,.2);cursor:zoom-in;background:#fffdf5}
+.infg-card img{width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:12px;box-shadow:0 8px 22px rgba(20,40,40,.2);cursor:zoom-in;background:#fffdf5}
 .infg-card:hover img{box-shadow:0 0 0 3px var(--gold),0 12px 28px rgba(20,40,40,.28)}
 .infg-card b{display:block;font:700 1.2rem/1.3 var(--serif);color:var(--h);margin-top:.6rem}.infg-card span{color:var(--mut);font-size:.98rem}
 .itabs,.infg .itab{margin-top:1.6rem}

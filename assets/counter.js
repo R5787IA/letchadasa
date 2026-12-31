@@ -123,3 +123,11 @@
   }
   addEventListener('storage',function(e){if(e.key==='lt-read'){try{R=JSON.parse(e.newValue||'{}')||{}}catch(x){}document.dispatchEvent(new Event('lt-read'))}});
 })();
+/* "להמשיך מהמקום שבו הפסקתם": הנושא האחרון שנקרא לפחות 8 שניות, או הפרק האחרון, לפי המאוחר */
+(function(){
+  try{localStorage.removeItem('lt-last')}catch(e){}
+  var a=document.querySelector('article.tart'),h=document.querySelector('.phead h1'),r=document.querySelector('.resume');
+  if(a&&h&&/\/topics\//.test(location.pathname))setTimeout(function(){try{localStorage.setItem('lt-lastp',JSON.stringify({u:location.pathname,t:h.textContent.trim()}));localStorage.removeItem('lt-last2')}catch(e){}},8000);
+  if(r){var d=null;try{d=JSON.parse(localStorage.getItem('lt-lastp')||'null')}catch(e){}
+    if(d&&d.t&&/^\/letchadasa\/((en|yi)\/)?topics\/[\w-]+\.html$/.test(d.u)){var b=r.querySelector('button');b.textContent=d.t;b.onclick=function(){location.href=d.u};r.classList.add('on')}}
+})();

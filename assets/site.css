@@ -325,10 +325,10 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .gts a>b{font:800 1.7rem/1.1 var(--serif);color:var(--gi);min-width:2.5rem}.gts strong{display:block;font:700 1.2rem/1.3 var(--serif);color:var(--h)}.gts a:hover strong{color:var(--gi);text-decoration:underline}
 a.tl0{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 #sres a.tr0{display:block;text-decoration:none;color:var(--ink);border-radius:9px;padding:.55rem .6rem;line-height:1.5}#sres a.tr0:hover,#sres a.tr0:focus{background:var(--sand2)}#sres a.tr0 b{color:var(--h)}
-/* page-view counter (visitor-badge.laobi.icu); reset to zero 29.12.2026 */
-.copy::after{content:"צפיות באתר: " url("https://visitor-badge.laobi.icu/badge?page_id=r5787ia.letchadasa.views3&left_text=%20&left_color=%23b8892f&right_color=%23b8892f");display:block;margin-top:8px}
-:lang(en) .copy::after{content:"Page views: " url("https://visitor-badge.laobi.icu/badge?page_id=r5787ia.letchadasa.views3&left_text=%20&left_color=%23b8892f&right_color=%23b8892f")}
-:lang(yi) .copy::after{content:"באזוכן: " url("https://visitor-badge.laobi.icu/badge?page_id=r5787ia.letchadasa.views3&left_text=%20&left_color=%23b8892f&right_color=%23b8892f")}
+/* page-view counter (visitor-badge.laobi.icu); the address is set in counter.js */
+.copy::after{content:"צפיות באתר: " var(--vb,"");display:block;margin-top:8px}
+:lang(en) .copy::after{content:"Page views: " var(--vb,"")}
+:lang(yi) .copy::after{content:"באזוכן: " var(--vb,"")}
 
 .lg{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.35);border-radius:9px;overflow:hidden;font:600 .92rem var(--sans);flex:none}
 .lg a,.lg b{padding:.35rem .6rem;color:inherit;text-decoration:none;line-height:1.4}
@@ -400,5 +400,5 @@ a.tl0{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 .tx0{margin-top:.6rem;border:0;padding:0}
 
 /* הצפיות שבראש האתר: אותה תמונת מונה שבתחתית, ולכן אותו מספר ואותה ספירה */
-.lt-stats .lt-wb::before{content:url("https://visitor-badge.laobi.icu/badge?page_id=r5787ia.letchadasa.views3&left_text=%20&left_color=%23b8892f&right_color=%23b8892f");display:inline-block;vertical-align:middle;line-height:0}
+.lt-stats .lt-wb::before{content:var(--vb,"");display:inline-block;vertical-align:middle;line-height:0}
 /*kz*/.kz{border:1px solid var(--line);border-radius:12px;padding:.8rem 1.3rem;margin:0 0 1.6rem;max-width:56em}.kz>b{color:var(--h);font:700 1.1rem var(--sans)}.kz ul{margin:.3rem 0 0;padding-inline-start:1.2rem}.kz li{margin:.3rem 0;line-height:1.65}/*/kz*/

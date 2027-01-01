@@ -17,6 +17,8 @@
   var q=[],ME=false;
   /* בעל האתר: ani.html מסמן את הדפדפן הזה, והוא לא נספר */
   try{ME=localStorage.getItem('skipgc')==='t'}catch(e){}
+  /* צפיות באתר: כל טעינה מוסיפה אחת, ואצל בעל האתר המספר רק מוצג. לאיפוס: להחליף את views4 */
+  if(LIVE)document.documentElement.style.setProperty('--vb','url("https://visitor-badge.laobi.icu/badge?page_id=r5787ia.letchadasa.views4&left_text=%20&left_color=%23b8892f&right_color=%23b8892f'+(ME?'&query_only=true':'')+'")');
   function send(path,title){if(!LIVE||ME)return;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title});else q.push([path,title])}
   if(LIVE){
     window.goatcounter={no_onload:true};

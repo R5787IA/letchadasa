@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>מונה הביקורים: הדפדפן שלי</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f1e4;color:#2b2416;font:20px/1.6 "David Libre",David,serif}main{max-width:32rem;padding:2rem;text-align:center}#m{font-size:1.5rem;font-weight:700}button{font:inherit;padding:.7rem 1.4rem;border:0;border-radius:8px;background:#1f5130;color:#fff;cursor:pointer}a{color:#1f5130}</style></head>
+<body><main><p id="m" role="status"></p><p><button id="b" type="button"></button></p><p><a href="./">לאתר</a></p></main>
+<script>
+var m=document.getElementById('m'),b=document.getElementById('b');
+function off(){return localStorage.getItem('skipgc')==='t'}
+function show(){m.textContent=off()?'הביקורים שלך בדפדפן הזה לא נספרים.':'הביקורים שלך בדפדפן הזה נספרים.';b.textContent=off()?'להחזיר אותי לספירה':'אל תספור אותי'}
+b.onclick=function(){if(off())localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t');show()};
+try{show()}catch(e){m.textContent='הדפדפן הזה חוסם שמירת הגדרות, ולכן אי אפשר להוציא אותו מהספירה.';b.hidden=true}
+</script></body></html>

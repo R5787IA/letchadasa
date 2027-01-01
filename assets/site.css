@@ -138,9 +138,9 @@ h1,h2,h3,h4{font-family:var(--serif);line-height:1.22;text-wrap:balance}
 .sbar div{display:flex;gap:.4rem}
 .rb{min-width:44px;height:44px;border-radius:50%;background:var(--deep);color:var(--gold2);border:0;font-size:1.2rem}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.res button{display:flex;flex-direction:column;justify-content:flex-start;text-align:start;background:none;border:0;border-top:3px solid var(--gold);padding:.9rem .1rem;line-height:1.45}
+.res button,.res a.qal{display:flex;flex-direction:column;justify-content:flex-start;text-align:start;background:none;border:0;border-top:3px solid var(--gold);padding:.9rem .1rem;line-height:1.45}
 .res b{display:block;font:700 1.25rem var(--serif);color:var(--h)}.res span{color:var(--mut)}
-.res button:hover b{color:var(--gi);text-decoration:underline}
+.res button:hover b,.res a.qal:hover b{color:var(--gi);text-decoration:underline}
 .free{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,60px);align-items:center}
 .free h2{font-size:clamp(1.9rem,3.8vw,3rem);margin:0 0 .6rem;font-weight:800}
 .free p{margin:.2rem 0;font-size:1.12rem}

@@ -14,11 +14,10 @@
   function $$(q,r){return [].slice.call((r||document).querySelectorAll(q))}
 
   /* --- ספירה --- */
-  /* איפוס: שינוי V מתחיל את כל המונים מאפס, והספירה הישנה נשארת בלוח הבקרה */
-  var q=[],ME=false,V='/s2';
+  var q=[],ME=false;
   /* בעל האתר: ani.html מסמן את הדפדפן הזה, והוא לא נספר */
   try{ME=localStorage.getItem('skipgc')==='t'}catch(e){}
-  function send(path,title){if(!LIVE||ME)return;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:V+path,title:title});else q.push([path,title])}
+  function send(path,title){if(!LIVE||ME)return;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title});else q.push([path,title])}
   if(LIVE){
     window.goatcounter={no_onload:true};
     var s=el('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=GC+'/count';
@@ -33,7 +32,7 @@
      בלי תאריך התחלה השירות מחזיר מספר ישן במשך שעות. לכן שולחים תאריך שקדם לפתיחת המונה, ומחליפים אותו כל עשר דקות. */
   var ST=new Date(Date.UTC(2026,0,1)+Math.floor(Date.now()/6e5)%300*864e5).toISOString().slice(0,10);
   var busy=0,jobs=[];
-  function get(path,cb){path=V+path;
+  function get(path,cb){
     try{var m=JSON.parse(sessionStorage.getItem('lt-d'+path));if(m&&Date.now()-m[1]<6e5)return cb(m[0])}catch(e){}
     jobs.push([path,cb]);pump()}
   function pump(){

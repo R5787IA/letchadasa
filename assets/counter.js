@@ -14,8 +14,17 @@
   function $$(q,r){return [].slice.call((r||document).querySelectorAll(q))}
 
   /* --- ספירה --- */
-  var q=[];
-  function send(path,title){if(!LIVE)return;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title});else q.push([path,title])}
+  var q=[],ME=false;
+  /* בעל האתר: כניסה עם #ani בסוף הכתובת מוציאה את הדפדפן הזה מהספירה, #ani-off מחזירה */
+  function own(){var h=location.hash;if(h!=='#ani'&&h!=='#ani-off')return;
+    try{if(h==='#ani')localStorage.setItem('skipgc','t');else localStorage.removeItem('skipgc')}catch(e){}
+    ME=h==='#ani';
+    var show=function(){var b=document.createElement('div');b.setAttribute('role','status');b.dir='rtl';b.textContent=h==='#ani'?'הדפדפן הזה לא ייספר יותר במונה הביקורים.':'הדפדפן הזה חזר להיספר במונה הביקורים.';
+      b.style.cssText='position:fixed;z-index:99999;top:20px;left:50%;transform:translateX(-50%);max-width:90vw;padding:16px 24px;border-radius:10px;background:#1f5130;color:#fff;font:600 18px/1.5 sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)';document.body.appendChild(b);setTimeout(function(){b.remove()},12000)};
+    if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}
+  try{ME=localStorage.getItem('skipgc')==='t'}catch(e){}
+  own();window.addEventListener('hashchange',own);
+  function send(path,title){if(!LIVE||ME)return;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title});else q.push([path,title])}
   if(LIVE){
     window.goatcounter={no_onload:true};
     var s=el('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=GC+'/count';

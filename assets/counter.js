@@ -17,8 +17,6 @@
   var q=[],ME=false;
   /* בעל האתר: ani.html מסמן את הדפדפן הזה, והוא לא נספר */
   try{ME=localStorage.getItem('skipgc')==='t'}catch(e){}
-  /* צפיות באתר: כל טעינה מוסיפה אחת, ואצל בעל האתר המספר רק מוצג. לאיפוס: להחליף את views4 */
-  if(LIVE)document.documentElement.style.setProperty('--vb','url("https://visitor-badge.laobi.icu/badge?page_id=r5787ia.letchadasa.views4&left_text=%20&left_color=%23b8892f&right_color=%23b8892f'+(ME?'&query_only=true':'')+'")');
   function send(path,title){if(!LIVE||ME)return;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title});else q.push([path,title])}
   if(LIVE){
     window.goatcounter={no_onload:true};
@@ -77,11 +75,16 @@
     a.onclick=function(e){if(e.ctrlKey||e.metaKey)return;e.preventDefault();fetch(up+'assets/topics-'+L+'.json').then(function(r){return r.json()}).then(function(T){var U=T.filter(function(o){return!R['t:'+o[0]]&&o[0]!==m[2]});if(!U.length)U=T;location.href=U[Math.floor(Math.random()*U.length)][0]+'.html'}).catch(function(){location.href='index.html'})};
     var k=el('i');k.style.cssText='flex-basis:100%;height:0';bx.append(k,a,b)}
 
+  /* צפיות: כל דפי האתר יחד, בלי שורת "ביקור באתר". V0 = המספר ברגע האיפוס (1.1.2027); לאיפוס נוסף מעדכנים אותו */
+  var V0=314;
+  function views(cb){get('TOTAL',function(t){get('/visit',function(v){cb(Math.max(1,t-v-V0))})})}
+  views(function(n){document.documentElement.style.setProperty('--vb','"'+fmt(n)+'"')});
+
   /* שורת המספרים שבראש האתר */
   function stats(after){
     var d=el('div','lt-stats');
-    function item(l){var x=el('span'),b=el('b',null,l===W.w?'':'–');x.append(b,' '+l);d.appendChild(x);return b}
-    item(W.t).textContent=N;item(W.w).className='lt-wb';var v=item(W.s);after.after(d);
+    function item(l){var x=el('span'),b=el('b',null,'–');x.append(b,' '+l);d.appendChild(x);return b}
+    item(W.t).textContent=N;var w=item(W.w);views(function(n){w.textContent=fmt(n)});var v=item(W.s);after.after(d);
     get('/visit',function(n){n=Math.max(1,n);v.textContent=fmt(n)});
     return d}
 

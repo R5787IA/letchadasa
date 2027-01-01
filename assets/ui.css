@@ -59,7 +59,7 @@ body{font-size:1.1rem}
 .gts a{grid-column:span 4;position:relative;isolation:isolate;overflow:hidden;min-height:290px;border:0;border-radius:var(--r);padding:1.4rem 1.5rem;align-items:flex-end;background:var(--deep);color:rgba(255,250,236,.88);box-shadow:var(--sh);transition:transform .3s,box-shadow .3s}
 .gts a:nth-child(-n+4){grid-column:span 3}
 .gts a>i{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat;transition:transform .7s}
-.gts a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,28,34,.97) 12%,rgba(5,28,34,.8) 45%,rgba(5,28,34,.12) 88%)}
+.gts a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,28,34,.94) 0,rgba(5,28,34,.8) 34%,rgba(5,28,34,0) 72%)}
 .gts a>b{position:absolute;top:1rem;inset-inline-start:1.1rem;display:grid;place-items:center;min-width:48px;height:48px;border-radius:50%;background:var(--gg);color:#23180a;font-size:1.45rem;box-shadow:0 8px 18px -6px rgba(0,0,0,.6)}
 .gts strong{color:#fff8e6;font-size:1.42rem;margin-bottom:.3rem;text-wrap:balance}
 .gts a:hover{transform:translateY(-5px);box-shadow:var(--sh2)}.gts a:hover>i{transform:scale(1.06)}.gts a:hover strong{color:var(--gold2);text-decoration:none}
@@ -126,7 +126,7 @@ footer{background:#051d24;border-top:1px solid rgba(243,211,145,.35)}footer .wra
 @media print{.hero::before,.phead::before{display:none}.phead h1{color:#000}}
 
 .phead>i{mix-blend-mode:normal}
-.gts a>i{background-position:center 20%}
+.gts a>i{background-position:center}
 .hero .lt-me{max-width:34em;opacity:.85}
 .resume{margin-top:2rem;background:var(--sand2);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.3rem}
 @media(max-width:620px){.hub .tl>a{position:relative;display:flex;flex-direction:column;justify-content:center;padding:.8rem;padding-inline-start:112px;overflow:hidden}.hub .tl>a>:not(.th){margin-inline:0}.hub .tl>a>b{padding-top:0;align-self:auto}.hub .tl>a>span{margin-bottom:0}.hub .tl>a>.th{position:absolute;inset-block:0;inset-inline-start:0;width:96px;height:auto;margin:0}}
